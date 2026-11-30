@@ -1,8 +1,9 @@
-Wedding Reception Invitation
+Najah & Jalal — Cinematic Wedding Reception Invitation
 A mobile-first digital wedding reception invitation that preserves the original invitation artwork and combines a tap-to-open cinematic video with a scrollable invitation experience.
 Project status
 The standalone baseline website is available. Cinematic motion refinement is planned on feature/cinematic-animation. The current transitions are not an exact reproduction of the reference.
 
+Motion reference: https://ayisha-shahidrizwan.vercel.app/
 Features
 - Tap-to-open, muted cinematic envelope video.
 - Original reception artwork rendered as WebP images.
