@@ -4,6 +4,7 @@
   background: #514c39;
   font-family: Georgia, serif;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 *, *::before, *::after {
@@ -37,7 +38,10 @@ html.locked body {
 }
 
 .scenery {
-  background: #514c39 url("assets/flower-bg.webp") center 66% / cover no-repeat;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 66%;
 }
 
 .falling {
@@ -74,10 +78,13 @@ main:focus {
 }
 
 .first {
-  min-height: calc(100svh - env(safe-area-inset-top));
+  --scroll-indicator-space: 3.5rem;
+  --first-height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  min-height: var(--first-height);
   display: grid;
   justify-items: center;
-  align-items: center;
+  align-content: center;
+  padding-block-end: .5rem;
 }
 
 .art {
@@ -87,7 +94,31 @@ main:focus {
 }
 
 .first .art {
-  width: min(100%, calc((100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1447 / 2047));
+  width: min(100%, calc((var(--first-height) - var(--scroll-indicator-space)) * 1447 / 2047));
+}
+
+.scroll-down {
+  color: #555b40;
+  background: #d8afa3;
+  border: 1.5px solid #92763f;
+  box-shadow: 0 3px 12px rgba(110, 83, 48, 0.18);
+  border-radius: 2rem;
+  text-decoration: none;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  font-size: .875rem;
+  letter-spacing: .06em;
+}
+
+.scroll-down svg {
+  color: #92763f;
+}
+
+.locked .scroll-down {
+  visibility: hidden;
 }
 
 .paper {
@@ -174,30 +205,51 @@ blockquote {
 
 .reception {
   position: relative;
+  container-type: inline-size;
 }
 
 .location {
-  /* The printed label is centered at (725, 1664) on the 1447 × 2047 canvas. */
+  /* Align to the printed label on the 1447 × 2047 reception artwork. */
   position: absolute;
-  left: 50.1%;
-  top: 81.3%;
-  width: max(15%, 44px);
-  height: max(5.5%, 44px);
-  transform: translate(-50%, -50%);
-  outline-offset: -3px;
-  border-radius: .3rem;
-  transition: box-shadow .25s ease, background-color .25s ease;
+  inset-block-start: 79.4%;
+  inset-inline-start: 50.1%;
+  width: 21%;
+  height: 7.5%;
+  translate: -50% 0;
+  border: 1px solid #9b7543;
+  border-radius: .35rem;
+  color: #58432e;
+  text-decoration: none;
 }
 
-.location:hover,
-.location:focus-visible,
-.location:active {
-  background-color: #ffe9a727;
-  box-shadow: inset 0 0 10px #fff0b380;
+.location-hint {
+  position: absolute;
+  inset-block-start: 48%;
+  inset-inline: 0;
+  text-align: center;
+  font: italic clamp(11px, 3.5cqi, 19px) / 1.1 "Cormorant Garamond", Georgia, serif;
 }
 
+@property --location-shine-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0turn;
+}
+
+.scroll-down:focus-visible,
 .location:focus-visible {
   outline: 2px solid #654a2f;
+  outline-offset: 2px;
+}
+
+.location:is(:focus-visible, :active, .lit) {
+  box-shadow: 0 0 .45rem #edc678;
+}
+
+@media (hover: hover) {
+  .location:hover {
+    box-shadow: 0 0 .45rem #edc678;
+  }
 }
 
 .closing {
@@ -271,12 +323,6 @@ blockquote {
   overflow: hidden;
   background: #514c39;
   touch-action: none;
-  transition: opacity .65s ease;
-}
-
-#gate.leaving {
-  opacity: 0;
-  pointer-events: none;
 }
 
 #opening {
@@ -312,6 +358,39 @@ blockquote {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html:not(.locked) .scroll-down svg {
+    animation: scroll-chevron 3.6s ease-in-out infinite;
+  }
+
+  .location {
+    animation: location-pulse 5.5s ease-in-out infinite;
+    transition: scale .25s ease, box-shadow .25s ease;
+  }
+
+  .location::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--location-shine-angle),
+      transparent 0%, #ffe5a5 9%, transparent 18%);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: location-shine 5.5s linear infinite;
+  }
+
+  .location:is(:focus-visible, :active, .lit) {
+    scale: 1.045;
+  }
+
+  @media (hover: hover) {
+    .location:hover {
+      scale: 1.045;
+    }
+  }
+
   [data-reveal] {
     transition: opacity .65s ease, transform .65s ease;
   }
@@ -320,6 +399,27 @@ blockquote {
     opacity: 0;
     transform: translateY(16px);
   }
+
+  /* Keep the fragment target stationary while the browser scrolls to it. */
+  #bismillah.waiting {
+    transform: none;
+  }
+}
+
+@keyframes scroll-chevron {
+  0%, 45%, 100% { transform: translateY(0); }
+  68% { transform: translateY(3px); }
+}
+
+@keyframes location-pulse {
+  0%, 50%, 100% { transform: scale(1); }
+  76% { transform: scale(1.025); }
+}
+
+@keyframes location-shine {
+  0% { --location-shine-angle: 0turn; opacity: 0; }
+  12%, 64% { opacity: .9; }
+  76%, 100% { --location-shine-angle: 1turn; opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -331,9 +431,7 @@ blockquote {
     display: none;
   }
 
-  #gate,
-  .family .art,
-  .location {
+  .family .art {
     transition: none;
   }
 }
