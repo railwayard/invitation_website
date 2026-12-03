@@ -11,16 +11,23 @@
   <script defer src="script.js"></script>
 </head>
 <body>
-  <div class="scenery" aria-hidden="true"></div>
+  <img class="scenery" src="assets/flower-bg.webp" alt="" fetchpriority="high">
   <div class="falling" aria-hidden="true"></div>
 
   <main id="invitation" tabindex="-1" aria-label="Najah and Jalal’s wedding invitation">
     <header class="first">
-      <img class="art" src="assets/invitation-card.webp" width="1447" height="2047"
+      <img class="art" src="assets/invitation-card.webp" width="1447" height="2047" fetchpriority="high"
         alt="Najah weds Jalal, Sunday 27 Dec 2026">
+      <a class="scroll-down" href="#bismillah">
+        Scroll Down
+        <svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true">
+          <path d="m4 3 6 4.5L16 3M4 8.5l6 4.5 6-4.5" fill="none" stroke="currentColor"
+            stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
     </header>
 
-    <section class="paper verse" aria-label="Bismillah and Quran verse" data-reveal>
+    <section id="bismillah" class="paper verse" aria-label="Bismillah and Quran verse" tabindex="-1" data-reveal>
       <p class="arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <p class="translation">IN THE NAME OF ALLAH, THE MOST BENEFICENT, THE MOST MERCIFUL.</p>
       <hr>
@@ -43,7 +50,9 @@
       <img class="art" src="assets/reception-card.webp" width="1447" height="2047"
         alt="Wedding reception, Sunday 27 Dec 2026, 4 pm to 8 pm, at Levente Convention Centre, Moothedam, Nilambur, Kerala.">
       <a class="location" href="https://maps.app.goo.gl/CUJNTxKpmtaDgq9YA"
-        target="_blank" rel="noopener noreferrer" aria-label="Open reception location in Google Maps (new tab)"></a>
+        target="_blank" rel="noopener noreferrer" aria-label="Tap here for location. Open in Google Maps (new tab)">
+        <span class="location-hint" aria-hidden="true">Tap here</span>
+      </a>
     </section>
 
     <section class="paper closing" aria-labelledby="closing-names" data-reveal>
